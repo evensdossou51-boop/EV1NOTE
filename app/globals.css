@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --en-bg-top: #f8fafc;
+  --en-bg-bottom: #eef2f7;
+  --en-text: #0f172a;
+  --en-muted: #334155;
+  --en-surface: #ffffff;
+  --en-tint: #f8fafc;
+  --en-border: #e2e8f0;
+  --en-accent: #1e293b;
+  --en-accent-2: #334155;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--en-bg-top) 0%, var(--en-bg-bottom) 100%);
+  color: var(--en-text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes softFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.soft-fade-in {
+  opacity: 0;
+  animation: softFadeIn 420ms ease-out forwards;
+}
+
+.delay-1 {
+  animation-delay: 60ms;
+}
+
+.delay-2 {
+  animation-delay: 160ms;
+}
+
+.delay-3 {
+  animation-delay: 260ms;
+}
+
+.delay-4 {
+  animation-delay: 360ms;
+}
+
+@keyframes reviewTickerLTR {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.review-ticker-track {
+  animation: reviewTickerLTR 24s linear infinite;
+  will-change: transform;
+}
+
+.home-hero-title {
+  font-size: clamp(2.2rem, 9.5vw, 2.65rem);
+}
+
+.home-hero-copy {
+  font-size: clamp(0.95rem, 4vw, 1.05rem);
+  line-height: 1.48;
+}
+
+@media (min-width: 1024px) {
+  .home-hero-title {
+    font-size: clamp(3.55rem, 4.05vw, 4.25rem);
+  }
+
+  .home-hero-copy {
+    font-size: 1.18rem;
+    line-height: 1.58;
+  }
+}
+
+/* Global neutral palette aligned with Pricing page */
+.pricing-palette [class*="text-indigo-"],
+.pricing-palette [class*="text-sky-"],
+.pricing-palette [class*="text-emerald-"],
+.pricing-palette [class*="text-amber-"],
+.pricing-palette [class*="text-rose-"],
+.pricing-palette [class*="text-violet-"] {
+  color: var(--en-muted) !important;
+}
+
+.pricing-palette [class*="bg-indigo-"],
+.pricing-palette [class*="bg-sky-"],
+.pricing-palette [class*="bg-emerald-"],
+.pricing-palette [class*="bg-amber-"],
+.pricing-palette [class*="bg-rose-"],
+.pricing-palette [class*="bg-violet-"] {
+  background-color: var(--en-tint) !important;
+}
+
+.pricing-palette [class*="border-indigo-"],
+.pricing-palette [class*="border-sky-"],
+.pricing-palette [class*="border-emerald-"],
+.pricing-palette [class*="border-amber-"],
+.pricing-palette [class*="border-rose-"],
+.pricing-palette [class*="border-violet-"] {
+  border-color: var(--en-border) !important;
+}
+
+.pricing-palette [class*="ring-indigo-"],
+.pricing-palette [class*="ring-sky-"],
+.pricing-palette [class*="ring-emerald-"],
+.pricing-palette [class*="ring-amber-"],
+.pricing-palette [class*="ring-rose-"],
+.pricing-palette [class*="ring-violet-"] {
+  --tw-ring-color: var(--en-border) !important;
+}
+
+.pricing-palette [class*="from-indigo-"],
+.pricing-palette [class*="from-violet-"],
+.pricing-palette [class*="from-sky-"],
+.pricing-palette [class*="from-emerald-"],
+.pricing-palette [class*="from-amber-"],
+.pricing-palette [class*="to-indigo-"],
+.pricing-palette [class*="to-violet-"],
+.pricing-palette [class*="to-sky-"],
+.pricing-palette [class*="to-emerald-"],
+.pricing-palette [class*="to-amber-"] {
+  --tw-gradient-from: var(--en-accent) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: var(--en-accent-2) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
